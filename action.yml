@@ -1,0 +1,51 @@
+name: "Brokentail"
+description: "Recursively checks links starting from a given URL and reports broken links."
+author: "opensource@codecarrot.net"
+
+# Inputs are exposed to the Docker container as env vars: INPUT_<UPPER_SNAKE_CASE>
+inputs:
+  start-url:
+    description: "Starting URL to crawl/check"
+    required: true
+  recurse:
+    description: "Recursively crawl same-domain links"
+    required: false
+    default: "true"
+  timeout:
+    description: "HTTP timeout (e.g., 5s, 30s)"
+    required: false
+    default: "15s"
+  concurrency:
+    description: "Max concurrent HTTP requests"
+    required: false
+    default: "10"
+  user-agent:
+    description: "User-Agent header"
+    required: false
+    default: "brokentail/0.1"
+  retries:
+    description: "Retry attempts for transient failures"
+    required: false
+    default: "1"
+  retry-wait:
+    description: "Wait time between retries (e.g., 500ms, 2s)"
+    required: false
+    default: "500ms"
+  skip:
+    description: |
+      Regex patterns to skip (comma- or newline-separated). Example:
+      "\.pdf$,^/archive/"
+      or
+      """
+      \.pdf$
+      ^/archive/
+      """
+    required: false
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+
+branding:
+  icon: "link"
+  color: "blue"

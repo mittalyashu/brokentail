@@ -1,0 +1,28 @@
+name: brokentail-link-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      start-url:
+        description: "Starting URL to crawl/check"
+        required: true
+        default: "https://example.com"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Run brokentail link checker
+        uses: ./
+        with:
+          start-url: ${{ inputs.start-url }}
+          recurse: true
+          timeout: 15s
+          concurrency: 10
+          retries: 1
+          retry-wait: 500ms
+          skip: |
+            \.pdf$
+            ^/archive/
