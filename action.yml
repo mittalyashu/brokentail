@@ -4,7 +4,7 @@ author: "opensource@codecarrot.net"
 
 # Inputs are exposed to the Docker container as env vars: INPUT_<UPPER_SNAKE_CASE>
 inputs:
-  start-url:
+  url:
     description: "Starting URL to crawl/check"
     required: true
   recurse:

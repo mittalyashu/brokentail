@@ -17,7 +17,7 @@ jobs:
       - name: Run brokentail link checker
         uses: ./
         with:
-          start-url: ${{ inputs.start-url }}
+          url: ${{ inputs.start-url }}
           recurse: true
           timeout: 15s
           concurrency: 10

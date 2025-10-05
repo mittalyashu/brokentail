@@ -35,10 +35,10 @@ if [ -n "${INPUT_SKIP:-}" ]; then
 fi
 
 # required start url
-if [ -z "${INPUT_START_URL:-}" ]; then
-  echo "Error: input 'start-url' is required (env: INPUT_START_URL)." >&2
+if [ -z "${INPUT_URL:-}" ]; then
+  echo "Error: input 'entrypoint' is required (env: INPUT_URL)." >&2
   exit 2
 fi
 
 # Execute the checker
-exec /usr/local/bin/brokentail $ARGS "${INPUT_START_URL}" 
+exec /usr/local/bin/brokentail $ARGS "${INPUT_URL}"
